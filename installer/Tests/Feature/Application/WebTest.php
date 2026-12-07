@@ -110,6 +110,10 @@ final class WebTest extends InstallerTestCase
 
     public function testRapira(): void
     {
+        if (\PHP_VERSION_ID < 80400) {
+            $this->markTestSkipped('spiral/rapira-bridge requires PHP 8.4.');
+        }
+
         $result = $this
             ->install(Application::class)
             ->withSkeleton()
