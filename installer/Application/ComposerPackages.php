@@ -18,7 +18,7 @@ enum ComposerPackages: string
     case RoadRunnerCli = 'roadrunner/cli:^3.0.1';
     case NyholmBridge = 'spiral/nyholm-bridge:^1.3';
     case SapiBridge = 'spiral/sapi-bridge:^1.1.1';
-    case RapiraBridge = 'spiral/rapira-bridge:^0.10';
+    case RapiraBridge = 'spiral/rapira-bridge:*';
     case Php84 = 'php:>=8.4';
     case CycleBridge = 'spiral/cycle-bridge:^2.13';
     case CycleEntityBehavior = 'cycle/entity-behavior:^1.8';
