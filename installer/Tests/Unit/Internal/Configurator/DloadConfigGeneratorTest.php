@@ -11,15 +11,31 @@ final class DloadConfigGeneratorTest extends TestCase
 {
     public function testSoftwareWithoutGrpc(): void
     {
-        $this->assertSame(['rr' => '^3.0'], (new DloadConfigGenerator())->software(['http', 'jobs']));
+        $this->assertSame(
+            ['rr' => '^3.0'],
+            (new DloadConfigGenerator())->software(['http', 'jobs'], roadRunner: true, rapira: false),
+        );
     }
 
     public function testSoftwareWithGrpc(): void
     {
         $this->assertSame(
             ['rr', 'buf', 'protoc', 'protoc-gen-php-grpc'],
-            \array_keys((new DloadConfigGenerator())->software(['grpc'])),
+            \array_keys((new DloadConfigGenerator())->software(['grpc'], roadRunner: true, rapira: false)),
         );
+    }
+
+    public function testSoftwareWithRapira(): void
+    {
+        $this->assertSame(
+            ['rapira' => '*'],
+            (new DloadConfigGenerator())->software(['http', 'grpc'], roadRunner: false, rapira: true),
+        );
+    }
+
+    public function testSoftwareWithoutServer(): void
+    {
+        $this->assertSame([], (new DloadConfigGenerator())->software(['http'], roadRunner: false, rapira: false));
     }
 
     public function testRender(): void

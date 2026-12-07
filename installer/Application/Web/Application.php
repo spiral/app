@@ -23,7 +23,6 @@ use Installer\Module\Exception\Generator\Skeleton as ExceptionSkeleton;
 use Installer\Module\ExtMbString\Package as ExtMbStringPackage;
 use Installer\Module\Http\Package as HttpPackage;
 use Installer\Module\Psr7Implementation\Nyholm\Package as NyholmPsr7Implementation;
-use Installer\Module\RoadRunnerBridge\Common\Package as RoadRunnerBridgePackage;
 
 /**
  * @psalm-import-type AutoloadRules from PackageInterface
@@ -44,7 +43,6 @@ final class Application extends AbstractApplication
             new HttpPackage(),
             new ExtMbStringPackage(),
             new NyholmPsr7Implementation(),
-            new RoadRunnerBridgePackage(),
             new YiiErrorHandlerPackage(),
             new DumperPackage(),
         ],

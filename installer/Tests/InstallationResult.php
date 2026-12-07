@@ -349,6 +349,15 @@ final class InstallationResult
         Assert::fail(\sprintf('File "%s" was not deleted', $file));
     }
 
+    public function assertComposerScript(string $name, string|array|null $commands): self
+    {
+        $json = \json_decode($this->files->read($this->getPath() . '/composer.json'), true, flags: \JSON_THROW_ON_ERROR);
+
+        Assert::assertSame($commands, $json['scripts'][$name] ?? null);
+
+        return $this;
+    }
+
     public function assertFileExists(string $path): self
     {
         Assert::assertFileExists($this->getPath() . '/' . \ltrim($path));

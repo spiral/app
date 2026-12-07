@@ -58,6 +58,27 @@ final class ComposerFile
         return $this->definition['extra']['spiral']['application-type'] ?? null;
     }
 
+    /**
+     * @return string|list<string>|null The commands of the script, null when it is not defined
+     */
+    public function getScript(string $name): string|array|null
+    {
+        return $this->definition['scripts'][$name] ?? null;
+    }
+
+    /**
+     * @param string|list<string> $commands
+     */
+    public function setScript(string $name, string|array $commands): void
+    {
+        $this->definition['scripts'][$name] = $commands;
+    }
+
+    public function removeScript(string $name): void
+    {
+        unset($this->definition['scripts'][$name]);
+    }
+
     public function addQuestionAnswer(QuestionInterface $question, BooleanOption $answer): void
     {
         // Add option to the extra section

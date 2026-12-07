@@ -11,7 +11,7 @@ return [
         new Application\Web\Application(
             questions: [
                 new Application\ApplicationSkeleton(),
-                new Module\SapiBridge\Question(),
+                new Module\ApplicationServer\Question(),
                 new Module\CycleBridge\Question(default: 1),
                 new Module\CycleBridge\CollectionsQuestion(default: 1),
                 new Module\Validators\Question(default: 1),
@@ -68,8 +68,7 @@ return [
                 new Question\ApplicationSkeleton(),
                 new Question\ExtMbString(),
                 new Question\Psr7Implementation(),
-                new Module\SapiBridge\Question(),
-                new Question\RoadRunnerBridge(),
+                new Module\ApplicationServer\Question(),
                 new Module\CycleBridge\Question(),
                 new Module\Queue\Question(),
                 new Module\Cache\Question(),

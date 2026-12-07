@@ -21,6 +21,7 @@ final class WebTest extends InstallerTestCase
         $result = $this
             ->install(Application::class)
             ->withSkeleton()
+            ->addAnswer(Module\ApplicationServer\Question::class, 1)
             ->addAnswer(Module\CycleBridge\Question::class, true)
             ->addAnswer(Module\CycleBridge\CollectionsQuestion::class, 1)
             ->addAnswer(Module\Validators\Question::class, 1)
@@ -28,6 +29,7 @@ final class WebTest extends InstallerTestCase
             ->addAnswer(Module\Translator\Question::class, 1)
             ->addModule(new TestModule\Console())
             ->addModule(new TestModule\RoadRunnerBridge())
+            ->addModule(new TestModule\SapiBridge())
             ->addModule(new TestModule\RoadRunnerCli())
             ->addModule(new TestModule\CycleBridge())
             ->addModule(new TestModule\ExtMbString())
@@ -95,6 +97,7 @@ final class WebTest extends InstallerTestCase
             ->assertCommandExecuted('rr make-config -p http')
             ->assertCommandExecuted('dload get --no-interaction')
             ->assertDloadSoftware('rr')
+            ->assertComposerScript('rapira:download', null)
             ->assertReadmeContains('RoadRunnerBridge')
             ->assertReadmeContains(
                 'The settings for RoadRunner are in a file `.rr.yaml` at the main folder of the app.',
@@ -105,14 +108,71 @@ final class WebTest extends InstallerTestCase
             ->assertReadmeNotContains('RoadRunner Queue server');
     }
 
+    public function testRapira(): void
+    {
+        if (\PHP_VERSION_ID < 80400) {
+            $this->markTestSkipped('spiral/rapira-bridge requires PHP 8.4.');
+        }
+
+        $result = $this
+            ->install(Application::class)
+            ->withSkeleton()
+            ->addAnswer(Module\ApplicationServer\Question::class, 2)
+            ->addAnswer(Module\Queue\Question::class, true)
+            ->addAnswer(Module\Cache\Question::class, true)
+            ->addAnswer(Module\TemplateEngines\Question::class, 1)
+            ->addModule(new TestModule\Console())
+            ->addModule(new TestModule\Rapira())
+            ->addModule(new TestModule\YiiErrorHandler())
+            ->addModule(new TestModule\NyholmPsr7())
+            ->addModule(new TestModule\Dumper())
+            ->addModule(new TestModule\ExtMbString())
+            ->addModule(new TestModule\Exception())
+            ->addModule(new TestModule\Queue())
+            ->addModule(new TestModule\Cache())
+            ->addModule(new TestModule\TemplateEngines\Stempler())
+            ->addModule(new TestModule\Http())
+            ->run();
+
+        $result->storeLog();
+
+        $result
+            ->assertPackageNotInstalled('spiral/roadrunner-bridge')
+            ->assertPackageNotInstalled('spiral/sapi-bridge')
+            ->assertPackageNotInstalled('roadrunner/cli')
+            ->assertCommandNotExecuted('rr make-config -p http -p jobs -p kv')
+            ->assertComposerScript('rr:download', null)
+            ->assertComposerScript('rapira:download', 'dload get')
+            ->assertComposerScript('serve', [
+                'Composer\\Config::disableProcessTimeout',
+                '@putenv APP_ENV=prod',
+                '@putenv DEBUG=false',
+                '@putenv VERBOSITY_LEVEL=basic',
+                '@putenv TOKENIZER_CACHE_TARGETS=true',
+                '@putenv VIEW_CACHE=true',
+                '@putenv CYCLE_SCHEMA_CACHE=true',
+                '@putenv CYCLE_SCHEMA_WARMUP=true',
+                '@php app.php cache:clean',
+                './rapira serve rapira.toml',
+            ])
+            ->assertCommandExecuted('dload get --no-interaction')
+            ->assertDloadSoftware('rapira')
+            ->assertReadmeContains('The settings for Rapira are in a file `rapira.toml` at the main folder of the app.')
+            ->assertReadmeContains('Rapira HTTP server')
+            ->assertReadmeContains('composer rapira:download')
+            ->assertReadmeNotContains('RoadRunner HTTP server');
+    }
+
     public function testStemplerTemplateEngine(): void
     {
         $result = $this
             ->install(Application::class)
             ->withSkeleton()
+            ->addAnswer(Module\ApplicationServer\Question::class, 1)
             ->addAnswer(Module\TemplateEngines\Question::class, 1)
             ->addModule(new TestModule\Console())
             ->addModule(new TestModule\RoadRunnerBridge())
+            ->addModule(new TestModule\SapiBridge())
             ->addModule(new TestModule\RoadRunnerCli())
             ->addModule(new TestModule\YiiErrorHandler())
             ->addModule(new TestModule\NyholmPsr7())
@@ -132,9 +192,11 @@ final class WebTest extends InstallerTestCase
         $result = $this
             ->install(Application::class)
             ->withSkeleton()
+            ->addAnswer(Module\ApplicationServer\Question::class, 1)
             ->addAnswer(Module\TemplateEngines\Question::class, 2)
             ->addModule(new TestModule\Console())
             ->addModule(new TestModule\RoadRunnerBridge())
+            ->addModule(new TestModule\SapiBridge())
             ->addModule(new TestModule\RoadRunnerCli())
             ->addModule(new TestModule\YiiErrorHandler())
             ->addModule(new TestModule\NyholmPsr7())
@@ -154,9 +216,11 @@ final class WebTest extends InstallerTestCase
         $result = $this
             ->install(Application::class)
             ->withSkeleton()
+            ->addAnswer(Module\ApplicationServer\Question::class, 1)
             ->addAnswer(Module\TemplateEngines\Question::class, 3)
             ->addModule(new TestModule\Console())
             ->addModule(new TestModule\RoadRunnerBridge())
+            ->addModule(new TestModule\SapiBridge())
             ->addModule(new TestModule\RoadRunnerCli())
             ->addModule(new TestModule\YiiErrorHandler())
             ->addModule(new TestModule\NyholmPsr7())
@@ -176,10 +240,12 @@ final class WebTest extends InstallerTestCase
         $result = $this
             ->install(Application::class)
             ->withSkeleton()
+            ->addAnswer(Module\ApplicationServer\Question::class, 1)
             ->addAnswer(Module\TemplateEngines\Question::class, 1)
             ->addAnswer(Module\Translator\Question::class, false)
             ->addModule(new TestModule\Console())
             ->addModule(new TestModule\RoadRunnerBridge())
+            ->addModule(new TestModule\SapiBridge())
             ->addModule(new TestModule\RoadRunnerCli())
             ->addModule(new TestModule\YiiErrorHandler())
             ->addModule(new TestModule\NyholmPsr7())
@@ -199,11 +265,13 @@ final class WebTest extends InstallerTestCase
         $result = $this
             ->install(Application::class)
             ->withSkeleton()
+            ->addAnswer(Module\ApplicationServer\Question::class, 1)
             ->addAnswer(Module\TemplateEngines\Question::class, 2)
             ->addAnswer(Module\Translator\Question::class, false)
             ->addAnswer(Module\Translator\Question::class, false)
             ->addModule(new TestModule\Console())
             ->addModule(new TestModule\RoadRunnerBridge())
+            ->addModule(new TestModule\SapiBridge())
             ->addModule(new TestModule\RoadRunnerCli())
             ->addModule(new TestModule\YiiErrorHandler())
             ->addModule(new TestModule\NyholmPsr7())
@@ -223,10 +291,12 @@ final class WebTest extends InstallerTestCase
         $result = $this
             ->install(Application::class)
             ->withSkeleton()
+            ->addAnswer(Module\ApplicationServer\Question::class, 1)
             ->addAnswer(Module\TemplateEngines\Question::class, 3)
             ->addAnswer(Module\Translator\Question::class, false)
             ->addModule(new TestModule\Console())
             ->addModule(new TestModule\RoadRunnerBridge())
+            ->addModule(new TestModule\SapiBridge())
             ->addModule(new TestModule\RoadRunnerCli())
             ->addModule(new TestModule\YiiErrorHandler())
             ->addModule(new TestModule\NyholmPsr7())
@@ -246,11 +316,13 @@ final class WebTest extends InstallerTestCase
         $result = $this
             ->install(Application::class)
             ->withSkeleton()
+            ->addAnswer(Module\ApplicationServer\Question::class, 1)
             ->addAnswer(Module\TemplateEngines\Question::class, 3)
             ->addAnswer(Module\Translator\Question::class, false)
             ->addAnswer(Module\TemporalBridge\Question::class, true)
             ->addModule(new TestModule\Console())
             ->addModule(new TestModule\RoadRunnerBridge())
+            ->addModule(new TestModule\SapiBridge())
             ->addModule(new TestModule\RoadRunnerCli())
             ->addModule(new TestModule\YiiErrorHandler())
             ->addModule(new TestModule\NyholmPsr7())

@@ -10,7 +10,6 @@
     },
     "require": {
         "php": ">=8.2",
-        "roadrunner/cli": "^3.0.1",
         "spiral/framework": "^3.18"
     },
     "require-dev": {

@@ -5,13 +5,16 @@ declare(strict_types=1);
 namespace Installer\Internal\Configurator;
 
 /**
- * Builds the `dload.xml` that lists the binaries of the application: the RoadRunner server
- * and, for gRPC, the tools `grpc:generate` runs.
+ * Builds the `dload.xml` that lists the binaries of the application: the application server
+ * (RoadRunner or Rapira) and, for gRPC, the tools `grpc:generate` runs.
  */
 final class DloadConfigGenerator
 {
-    private const SOFTWARE = [
+    private const ROADRUNNER = [
         'rr' => '^3.0',
+    ];
+    private const RAPIRA = [
+        'rapira' => '*',
     ];
 
     /**
@@ -25,14 +28,26 @@ final class DloadConfigGenerator
 
     /**
      * @param string[] $plugins RoadRunner plugins used by the application
+     * @param bool $roadRunner Whether the application runs on RoadRunner
+     * @param bool $rapira Whether the application runs on Rapira
      *
      * @return array<non-empty-string, non-empty-string> Software alias => version constraint
      */
-    public function software(array $plugins): array
+    public function software(array $plugins, bool $roadRunner, bool $rapira): array
     {
-        return \in_array('grpc', $plugins, true)
-            ? self::SOFTWARE + self::GRPC_SOFTWARE
-            : self::SOFTWARE;
+        $software = [];
+
+        if ($roadRunner) {
+            $software += \in_array('grpc', $plugins, true)
+                ? self::ROADRUNNER + self::GRPC_SOFTWARE
+                : self::ROADRUNNER;
+        }
+
+        if ($rapira) {
+            $software += self::RAPIRA;
+        }
+
+        return $software;
     }
 
     /**

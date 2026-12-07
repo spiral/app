@@ -141,6 +141,7 @@ final class Configurator extends AbstractInstaller
                     eventStorage: $this->eventStorage,
                 )
                 : null,
+            composer: $this->composer,
         );
     }
 
@@ -252,6 +253,10 @@ final class Configurator extends AbstractInstaller
 
     private function createRoadRunnerConfig(): void
     {
+        if (!$this->application->isPackageInstalled(new Package(ComposerPackages::RoadRunnerBridge))) {
+            return;
+        }
+
         $generator = new RoadRunnerConfigGenerator($this->processExecutor);
 
         $process = $generator->generate($this->application->getRoadRunnerPlugins());
@@ -279,12 +284,16 @@ final class Configurator extends AbstractInstaller
      */
     private function downloadBinaries(): void
     {
-        if (!$this->application->isPackageInstalled(new Package(ComposerPackages::RoadRunnerBridge))) {
+        $generator = new DloadConfigGenerator();
+        $software = $generator->software(
+            $this->application->getRoadRunnerPlugins(),
+            roadRunner: $this->application->isPackageInstalled(new Package(ComposerPackages::RoadRunnerBridge)),
+            rapira: $this->application->isPackageInstalled(new Package(ComposerPackages::RapiraBridge)),
+        );
+        if ($software === []) {
             return;
         }
 
-        $generator = new DloadConfigGenerator();
-        $software = $generator->software($this->application->getRoadRunnerPlugins());
         $path = $this->projectRoot . 'dload.xml';
 
         $this->files->write($path, $generator->render($software));
