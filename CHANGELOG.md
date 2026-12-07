@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.3.0](https://github.com/spiral/app/compare/4.2.0...4.3.0) (2026-12-07)
+
+
+### Features
+
+* choose between RoadRunner and Rapira as the application server of the Web preset ([#177](https://github.com/spiral/app/issues/177)) ([69264e8](https://github.com/spiral/app/commit/69264e889919742a7cb6da428552d1fb20802b09))
+* **twig:** install spiral/twig-bridge 3.x ([#176](https://github.com/spiral/app/issues/176)) ([021c5da](https://github.com/spiral/app/commit/021c5da360f305261dbead1ad03b48308ce4aa3a))
+
 ## [4.2.0](https://github.com/spiral/app/compare/4.1.0...4.2.0) (2026-11-26)
 
 
