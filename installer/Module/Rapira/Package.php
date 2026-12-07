@@ -27,7 +27,6 @@ final class Package extends BasePackage
                 new ServeScripts(),
             ],
             dependencies: [
-                new PhpPackage(),
                 new DloadPackage(),
             ],
         );

@@ -28,7 +28,7 @@ final class DloadConfigGeneratorTest extends TestCase
     public function testSoftwareWithRapira(): void
     {
         $this->assertSame(
-            ['rapira' => '^0.10'],
+            ['rapira' => '*'],
             (new DloadConfigGenerator())->software(['http', 'grpc'], roadRunner: false, rapira: true),
         );
     }

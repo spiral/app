@@ -14,7 +14,7 @@ final class DloadConfigGenerator
         'rr' => '^3.0',
     ];
     private const RAPIRA = [
-        'rapira' => '^0.10',
+        'rapira' => '*',
     ];
 
     /**

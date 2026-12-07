@@ -137,7 +137,6 @@ final class WebTest extends InstallerTestCase
         $result->storeLog();
 
         $result
-            ->assertPackageInstalled('php', '>=8.4')
             ->assertPackageNotInstalled('spiral/roadrunner-bridge')
             ->assertPackageNotInstalled('spiral/sapi-bridge')
             ->assertPackageNotInstalled('roadrunner/cli')

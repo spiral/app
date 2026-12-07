@@ -19,7 +19,6 @@ enum ComposerPackages: string
     case NyholmBridge = 'spiral/nyholm-bridge:^1.3';
     case SapiBridge = 'spiral/sapi-bridge:^1.1.1';
     case RapiraBridge = 'spiral/rapira-bridge:*';
-    case Php84 = 'php:>=8.4';
     case CycleBridge = 'spiral/cycle-bridge:^2.13';
     case CycleEntityBehavior = 'cycle/entity-behavior:^1.8';
     case CycleTransaction = 'cycle/transaction:^1.1';
