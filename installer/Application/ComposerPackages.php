@@ -32,7 +32,7 @@ enum ComposerPackages: string
     case TemporalBridge = 'spiral/temporal-bridge:^3.4';
     case SentryBridge = 'spiral/sentry-bridge:^2.5';
     case StemplerBridge = 'spiral/stempler-bridge:^3.18';
-    case TwigBridge = 'spiral/twig-bridge:^2.0.1';
+    case TwigBridge = 'spiral/twig-bridge:^3.1';
     case LeagueEvent = 'spiral-packages/league-event:^1.0.1';
     case SymfonySerializer = 'spiral-packages/symfony-serializer:^2.2';
     case LaravelSerializableClosure = 'spiral-packages/serializable-closure:^1.0';
