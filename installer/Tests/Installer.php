@@ -154,8 +154,8 @@ final class Installer implements \Stringable
         $application->run(new ArrayInput([
             'command' => 'install',
             '--working-dir' => $appPath,
-            '--no-scripts',
-            '--quiet',
+            '--no-scripts' => true,
+            '--quiet' => true,
         ]));
     }
 
@@ -168,7 +168,7 @@ final class Installer implements \Stringable
             'command' => 'run-script',
             'script' => 'post-create-project-cmd',
             '--working-dir' => $appPath,
-            '--quiet',
+            '--quiet' => true,
         ]));
     }
 
@@ -181,7 +181,7 @@ final class Installer implements \Stringable
             'command' => 'run-script',
             'script' => 'test',
             '--working-dir' => $appPath,
-            '-v',
+            '-v' => true,
         ]), new NullOutput());
     }
 }
