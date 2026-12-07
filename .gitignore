@@ -5,6 +5,8 @@
 */runtime/
 
 /rr*
+/rapira
+/rapira.exe
 /buf*
 /protoc*
 

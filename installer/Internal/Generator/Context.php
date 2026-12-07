@@ -11,6 +11,7 @@ use Installer\Internal\Generator\Bootloader\ExceptionHandlerBootloaderConfigurat
 use Installer\Internal\Generator\Bootloader\RoutesBootloaderConfigurator;
 use Installer\Internal\Generator\Env\Generator;
 use Installer\Internal\Generator\Kernel\Configurator;
+use Installer\Internal\Installer\ComposerFile;
 
 /**
  * The current state of the application files that are available for modification by the package.
@@ -27,5 +28,6 @@ final class Context
         public readonly ?DomainInterceptorsConfigurator $domainInterceptors = null,
         public readonly ?RoutesBootloaderConfigurator $routesBootloader = null,
         public array $readme = [],
+        public readonly ?ComposerFile $composer = null,
     ) {}
 }

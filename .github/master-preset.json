@@ -2,7 +2,7 @@
     "application": "Web",
     "questions": {
         "ApplicationSkeleton": 1,
-        "SapiBridge": 0,
+        "ApplicationServer": 1,
         "CycleBridge": 1,
         "CycleBridge/CollectionsQuestion": 1,
         "Validators": 0,

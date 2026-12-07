@@ -129,7 +129,6 @@ final class ComposerFileTest extends TestCase
             [
                 'php',
                 'ext-sockets',
-                'roadrunner/cli',
                 'spiral-packages/league-event',
                 'spiral/cycle-bridge',
                 'spiral/framework',

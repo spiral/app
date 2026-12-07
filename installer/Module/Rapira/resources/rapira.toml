@@ -1,0 +1,14 @@
+# Rapira application server: https://rapira.rs/docs/configuration/
+
+[http]
+listen = "127.0.0.1:8080"
+middleware = ["static"]
+
+[http.static]
+root = "public"
+
+[http.pool]
+entrypoint = "app.php"
+mode = "dispatcher"
+# Rapira refuses several workers with OPcache on PHP older than 8.4.29, 8.5.14 and 8.6.1, which its 0.10 builds bundle.
+workers = 1
