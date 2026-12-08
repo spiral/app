@@ -31,6 +31,7 @@ use Installer\Internal\Installer\ComposerStorage;
 use Installer\Internal\Installer\ComposerStorageInterface;
 use Installer\Internal\Process\ProcessExecutor;
 use Installer\Internal\Readme\ReadmeGenerator;
+use Installer\Internal\Resolution\Resolver;
 use Seld\JsonLint\ParsingException;
 use Spiral\Core\Container;
 use Spiral\Files\Files;
@@ -173,10 +174,10 @@ final class Configurator extends AbstractInstaller
         $application = $this->config->getApplication($this->composer->getApplicationType());
 
         if ($application instanceof AbstractApplication) {
-            $application->setInstalled(
+            $application->setSelection((new Resolver($application))->resolve(
                 $this->composer->getInstalledPackages(),
                 $this->composer->getInstalledOptions(),
-            );
+            ));
         }
 
         return $application;

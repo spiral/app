@@ -24,6 +24,7 @@ final class RoadRunnerMetrics extends AbstractQuestion
                 generators: [
                     new MetricsBootloader(),
                 ],
+                roadRunnerPlugins: ['metrics'],
             ),
         ],
         array $depends = [

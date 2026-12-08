@@ -25,6 +25,7 @@ final class Package extends BasePackage
                 new Bootloaders(),
                 new Env(),
             ],
+            roadRunnerPlugins: ['temporal'],
         );
     }
 

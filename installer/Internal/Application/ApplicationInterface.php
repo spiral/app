@@ -58,11 +58,6 @@ interface ApplicationInterface
     public function getCommands(): array;
 
     /**
-     * @param non-empty-string ...$name
-     */
-    public function useRoadRunnerPlugin(string ...$name): void;
-
-    /**
      * @return list<non-empty-string>
      */
     public function getRoadRunnerPlugins(): array;

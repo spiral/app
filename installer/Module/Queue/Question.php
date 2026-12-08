@@ -21,7 +21,7 @@ final class Question extends AbstractQuestion
             new BooleanOption(name: 'Yes', generators: [
                 new Config(),
                 new Skeleton(),
-            ]),
+            ], roadRunnerPlugins: ['jobs']),
         ],
     ) {
         parent::__construct($question, $required, $options);

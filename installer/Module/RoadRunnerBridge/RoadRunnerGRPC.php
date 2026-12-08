@@ -24,6 +24,7 @@ final class RoadRunnerGRPC extends AbstractQuestion
                 generators: [
                     new Bootloaders(),
                 ],
+                roadRunnerPlugins: ['grpc'],
             ),
         ],
         array $depends = [

@@ -15,8 +15,13 @@ final class QueueConfig implements GeneratorInterface
             return;
         }
 
-        $context->envConfigurator
-            ->addValue('QUEUE_CONNECTION', 'in-memory');
+        $context->envConfigurator->addGroup(
+            values: [
+                'QUEUE_CONNECTION' => 'in-memory',
+            ],
+            comment: 'Queue',
+            priority: 6,
+        );
 
         $context->resource
             ->copy('config/queue.php', 'app/config/queue.php');

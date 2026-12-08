@@ -14,8 +14,10 @@ final class Config implements GeneratorInterface
     {
         $this->injectBootloader($context);
 
-        $context->application->useRoadRunnerPlugin('kv');
-        $this->generateConfig($context);
+        // With the `kv` plugin the RoadRunner bridge writes the cache config and storage for its driver.
+        if (!$context->application->isRoadRunnerPluginRequired('kv')) {
+            $this->generateConfig($context);
+        }
     }
 
     public function injectBootloader(Context $context): void

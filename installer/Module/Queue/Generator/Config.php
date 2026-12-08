@@ -21,7 +21,10 @@ final class Config implements GeneratorInterface
             priority: 13,
         );
 
-        $context->application->useRoadRunnerPlugin('jobs');
+        // With the `jobs` plugin the RoadRunner bridge writes the queue config and connection for its driver.
+        if ($context->application->isRoadRunnerPluginRequired('jobs')) {
+            return;
+        }
 
         $context->resource->copy('config', 'app/config');
 

@@ -7,6 +7,7 @@ namespace Internal\Application;
 use Installer\Application\ApplicationSkeleton;
 use Installer\Application\ComposerPackages;
 use Installer\Internal\Package;
+use Installer\Internal\Resolution\Selection;
 use Installer\Module\Cache\Question;
 use Installer\Module\Storage\Generator\Config;
 use Tests\Fixtures\Application;
@@ -114,12 +115,12 @@ final class AbstractApplicationTest extends TestCase
     public function testRoadRunnerPlugins(): void
     {
         $this->assertFalse($this->app->isRoadRunnerPluginRequired('kv'));
-        $this->app->useRoadRunnerPlugin('kv');
-        $this->assertTrue($this->app->isRoadRunnerPluginRequired('kv'));
-        $this->assertFalse($this->app->isRoadRunnerPluginRequired('jobs'));
-        $this->app->useRoadRunnerPlugin('jobs');
-        $this->assertTrue($this->app->isRoadRunnerPluginRequired('jobs'));
 
+        $this->app->setSelection(new Selection(roadRunnerPlugins: ['kv', 'jobs']));
+
+        $this->assertTrue($this->app->isRoadRunnerPluginRequired('kv'));
+        $this->assertTrue($this->app->isRoadRunnerPluginRequired('jobs'));
+        $this->assertFalse($this->app->isRoadRunnerPluginRequired('http'));
         $this->assertSame(['kv', 'jobs'], $this->app->getRoadRunnerPlugins());
     }
 
@@ -129,7 +130,7 @@ final class AbstractApplicationTest extends TestCase
 
         $this->assertFalse($this->app->isPackageInstalled($package));
 
-        $this->app->setInstalled([$package->getName()], []);
+        $this->app->setSelection(new Selection(packages: [$package->getName()]));
 
         $this->assertTrue($this->app->isPackageInstalled($package));
     }
@@ -140,7 +141,7 @@ final class AbstractApplicationTest extends TestCase
 
         $this->assertNull($this->app->getOption($question));
 
-        $this->app->setInstalled([], [$question => 'Bar']);
+        $this->app->setSelection(new Selection(options: [$question => 'Bar']));
 
         $this->assertSame('Bar', $this->app->getOption($question));
     }
@@ -149,10 +150,10 @@ final class AbstractApplicationTest extends TestCase
     {
         $this->assertFalse($this->app->hasSkeleton());
 
-        $this->app->setInstalled([], [ApplicationSkeleton::class => false]);
+        $this->app->setSelection(new Selection(options: [ApplicationSkeleton::class => false]));
         $this->assertFalse($this->app->hasSkeleton());
 
-        $this->app->setInstalled([], [ApplicationSkeleton::class => true]);
+        $this->app->setSelection(new Selection(options: [ApplicationSkeleton::class => true]));
         $this->assertTrue($this->app->hasSkeleton());
     }
 

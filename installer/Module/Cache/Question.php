@@ -22,6 +22,7 @@ final class Question extends AbstractQuestion
                 generators: [
                     new Config(),
                 ],
+                roadRunnerPlugins: ['kv'],
             ),
         ],
     ) {

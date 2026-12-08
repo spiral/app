@@ -17,6 +17,7 @@ final class Package extends BasePackage
             generators: [
                 new Bootloaders(),
             ],
+            roadRunnerPlugins: ['http'],
         );
     }
 }
