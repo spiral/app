@@ -14,9 +14,15 @@ class Package implements HasResourcesInterface
     private readonly string $title;
     private readonly string $version;
 
+    /** @var list<non-empty-string> */
+    private readonly array $conflicts;
+
     /**
      * @param array<GeneratorInterface|class-string<GeneratorInterface>> $generators
-     * @param Package[] $dependencies
+     * @param Package[] $dependencies Packages installed together with this one
+     * @param list<non-empty-string> $roadRunnerPlugins RoadRunner plugins the package needs when the
+     *        application runs on RoadRunner
+     * @param ComposerPackages[] $conflicts Packages that cannot be installed together with this one
      */
     public function __construct(
         ComposerPackages $package,
@@ -24,8 +30,14 @@ class Package implements HasResourcesInterface
         private readonly array $generators = [],
         private readonly array $readme = [],
         private readonly array $dependencies = [],
+        private readonly array $roadRunnerPlugins = [],
+        array $conflicts = [],
     ) {
         $this->setPackage($package);
+        $this->conflicts = \array_map(
+            static fn(ComposerPackages $conflict): string => (new self($conflict))->getName(),
+            $conflicts,
+        );
     }
 
     /**
@@ -94,6 +106,22 @@ class Package implements HasResourcesInterface
     public function getDependencies(): array
     {
         return $this->dependencies;
+    }
+
+    /**
+     * @return list<non-empty-string>
+     */
+    public function getRoadRunnerPlugins(): array
+    {
+        return $this->roadRunnerPlugins;
+    }
+
+    /**
+     * @return list<non-empty-string> Names of the packages that cannot be installed together with this one
+     */
+    public function getConflicts(): array
+    {
+        return $this->conflicts;
     }
 
     private function setPackage(ComposerPackages $package): void

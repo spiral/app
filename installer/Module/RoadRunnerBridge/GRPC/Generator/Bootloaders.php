@@ -14,7 +14,5 @@ final class Bootloaders implements GeneratorInterface
     public function process(Context $context): void
     {
         $context->kernel->load->append(GRPCBootloader::class, LoggerBootloader::class);
-
-        $context->application->useRoadRunnerPlugin('grpc');
     }
 }

@@ -26,6 +26,10 @@ final class Cache extends AbstractModule
 
     public function getCopiedResources(ApplicationInterface $application): array
     {
+        if ($application->isRoadRunnerPluginRequired('kv')) {
+            return [];
+        }
+
         return [
             'config' => 'app/config',
         ];
@@ -38,6 +42,10 @@ final class Cache extends AbstractModule
 
     public function getEnvironmentVariables(ApplicationInterface $application): array
     {
+        if ($application->isRoadRunnerPluginRequired('kv')) {
+            return [];
+        }
+
         return [
             'CACHE_STORAGE' => 'local',
         ];

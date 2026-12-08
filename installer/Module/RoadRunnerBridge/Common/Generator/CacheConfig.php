@@ -15,8 +15,13 @@ final class CacheConfig implements GeneratorInterface
             return;
         }
 
-        $context->envConfigurator
-            ->addValue('CACHE_STORAGE', 'rr-local');
+        $context->envConfigurator->addGroup(
+            values: [
+                'CACHE_STORAGE' => 'rr-local',
+            ],
+            comment: 'Cache',
+            priority: 7,
+        );
 
         $context->resource
             ->copy('config/cache.php', 'app/config/cache.php');

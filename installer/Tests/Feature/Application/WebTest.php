@@ -108,6 +108,43 @@ final class WebTest extends InstallerTestCase
             ->assertReadmeNotContains('RoadRunner Queue server');
     }
 
+    public function testRoadRunnerQueueAndCache(): void
+    {
+        $result = $this
+            ->install(Application::class)
+            ->withSkeleton()
+            ->addAnswer(Module\ApplicationServer\Question::class, 1)
+            ->addAnswer(Module\Queue\Question::class, true)
+            ->addAnswer(Module\Cache\Question::class, true)
+            ->addAnswer(Module\TemplateEngines\Question::class, 1)
+            ->addModule(new TestModule\Console())
+            ->addModule(new TestModule\RoadRunnerBridge())
+            ->addModule(new TestModule\SapiBridge())
+            ->addModule(new TestModule\RoadRunnerCli())
+            ->addModule(new TestModule\YiiErrorHandler())
+            ->addModule(new TestModule\NyholmPsr7())
+            ->addModule(new TestModule\Dumper())
+            ->addModule(new TestModule\ExtSockets())
+            ->addModule(new TestModule\ExtMbString())
+            ->addModule(new TestModule\Exception())
+            ->addModule(new TestModule\Queue())
+            ->addModule(new TestModule\Cache())
+            ->addModule(new TestModule\TemplateEngines\Stempler())
+            ->addModule(new TestModule\Http())
+            ->run();
+
+        $result->storeLog();
+
+        $result
+            ->assertBootloaderRegistered(\Spiral\RoadRunnerBridge\Bootloader\QueueBootloader::class)
+            ->assertBootloaderRegistered(\Spiral\RoadRunnerBridge\Bootloader\CacheBootloader::class)
+            ->assertCopied('Module/RoadRunnerBridge/resources/config/queue.php', 'app/config/queue.php')
+            ->assertCopied('Module/RoadRunnerBridge/resources/config/cache.php', 'app/config/cache.php')
+            ->assertEnvDefined('QUEUE_CONNECTION', 'in-memory')
+            ->assertEnvDefined('CACHE_STORAGE', 'rr-local')
+            ->assertCommandExecuted('rr make-config -p http -p jobs -p kv');
+    }
+
     public function testRapira(): void
     {
         if (\PHP_VERSION_ID < 80400) {
@@ -140,7 +177,7 @@ final class WebTest extends InstallerTestCase
             ->assertPackageNotInstalled('spiral/roadrunner-bridge')
             ->assertPackageNotInstalled('spiral/sapi-bridge')
             ->assertPackageNotInstalled('roadrunner/cli')
-            ->assertCommandNotExecuted('rr make-config -p http -p jobs -p kv')
+            ->assertCommandNotExecuted('rr make-config')
             ->assertComposerScript('rr:download', null)
             ->assertComposerScript('rapira:download', 'dload get')
             ->assertComposerScript('serve', [

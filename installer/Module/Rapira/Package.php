@@ -29,6 +29,9 @@ final class Package extends BasePackage
             dependencies: [
                 new DloadPackage(),
             ],
+            conflicts: [
+                ComposerPackages::RoadRunnerBridge,
+            ],
         );
     }
 

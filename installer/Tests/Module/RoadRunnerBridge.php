@@ -60,12 +60,6 @@ final class RoadRunnerBridge extends AbstractModule
 
     public function getEnvironmentVariables(ApplicationInterface $application): array
     {
-        // The Queue and Cache modules request the `jobs` and `kv` plugins without RoadRunner too, and then
-        // define the same variables with their own values.
-        if (!$application->isPackageInstalled(new Package())) {
-            return [];
-        }
-
         $variables = [];
         if ($application->isRoadRunnerPluginRequired('jobs')) {
             $variables['QUEUE_CONNECTION'] = 'in-memory';

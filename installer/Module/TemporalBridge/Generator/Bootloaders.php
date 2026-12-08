@@ -23,7 +23,5 @@ final class Bootloaders implements GeneratorInterface
             comment: 'Temporal',
             priority: 16,
         );
-
-        $context->application->useRoadRunnerPlugin('temporal');
     }
 }

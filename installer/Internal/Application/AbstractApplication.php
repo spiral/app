@@ -14,6 +14,7 @@ use Installer\Internal\Question\Option\Option;
 use Installer\Internal\Question\QuestionInterface;
 use Installer\Internal\Readme\Block\ListBlock;
 use Installer\Internal\Readme\Section;
+use Installer\Internal\Resolution\Selection;
 
 /**
  * @psalm-import-type AutoloadRules from PackageInterface
@@ -21,13 +22,7 @@ use Installer\Internal\Readme\Section;
  */
 abstract class AbstractApplication implements ApplicationInterface
 {
-    /**
-     * @var array<non-empty-string, bool>
-     */
-    private array $roadRunnerPlugins = [];
-
-    private array $installedPackages = [];
-    private array $options = [];
+    private Selection $selection;
 
     /**
      * @param Package[] $packages
@@ -46,7 +41,9 @@ abstract class AbstractApplication implements ApplicationInterface
         private readonly array $generators = [],
         private readonly array $commands = [],
         private readonly array $readme = [],
-    ) {}
+    ) {
+        $this->selection = new Selection();
+    }
 
     public function getName(): string
     {
@@ -149,31 +146,21 @@ abstract class AbstractApplication implements ApplicationInterface
     }
 
     /**
-     * @param non-empty-string ...$name
-     */
-    public function useRoadRunnerPlugin(string ...$name): void
-    {
-        foreach ($name as $n) {
-            $this->roadRunnerPlugins[$n] = true;
-        }
-    }
-
-    /**
      * @return list<non-empty-string>
      */
     public function getRoadRunnerPlugins(): array
     {
-        return \array_keys($this->roadRunnerPlugins);
+        return $this->selection->roadRunnerPlugins;
     }
 
     public function isRoadRunnerPluginRequired(string $plugin): bool
     {
-        return \in_array($plugin, $this->getRoadRunnerPlugins(), true);
+        return $this->selection->isRoadRunnerPluginRequired($plugin);
     }
 
     public function isPackageInstalled(Package $package): bool
     {
-        return \in_array($package->getName(), $this->installedPackages, true);
+        return $this->selection->hasPackage($package->getName());
     }
 
     /**
@@ -181,7 +168,7 @@ abstract class AbstractApplication implements ApplicationInterface
      */
     public function getOption(string $question): mixed
     {
-        return $this->options[$question] ?? null;
+        return $this->selection->getOption($question);
     }
 
     public function hasSkeleton(): bool
@@ -201,12 +188,11 @@ abstract class AbstractApplication implements ApplicationInterface
 
     /**
      * @internal
-     * Don't use this method. It is called only once by the Installer
+     * Don't use this method. It is called only once by the Configurator
      */
-    public function setInstalled(array $packages, array $options): void
+    public function setSelection(Selection $selection): void
     {
-        $this->installedPackages = $packages;
-        $this->options = $options;
+        $this->selection = $selection;
     }
 
     protected function getDefaultReadme(): array

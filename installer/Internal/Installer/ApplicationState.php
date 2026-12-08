@@ -12,6 +12,7 @@ use Installer\Internal\EventStorage;
 use Installer\Internal\Package;
 use Installer\Internal\Question\Option\BooleanOption;
 use Installer\Internal\Question\QuestionInterface;
+use Installer\Internal\Resolution\Resolver;
 
 final class ApplicationState
 {
@@ -50,6 +51,8 @@ final class ApplicationState
         if (isset($this->installedPackages[$package::class])) {
             return;
         }
+
+        Resolver::assertCompatible($package, ...\array_values($this->installedPackages));
 
         $this->composer->addPackage($package);
 

@@ -85,8 +85,6 @@ final class Application extends AbstractApplication
             commands: $commands,
             readme: $instructions,
         );
-
-        $this->useRoadRunnerPlugin('http');
     }
 
     public function hasAppBootloader(): bool
