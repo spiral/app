@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.3.1](https://github.com/spiral/app/compare/4.3.0...4.3.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* resolve the installer choice before running the generators ([#181](https://github.com/spiral/app/issues/181)) ([d9fe2a3](https://github.com/spiral/app/commit/d9fe2a39712643e83146d7a9bcd432cf72ded939))
+
 ## [4.3.0](https://github.com/spiral/app/compare/4.2.0...4.3.0) (2026-12-07)
 
 
