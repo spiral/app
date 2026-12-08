@@ -20,6 +20,7 @@ use Spiral\Nyholm\Bootloader\NyholmBootloader;
 use Spiral\Prototype\Bootloader\PrototypeBootloader;
 use Spiral\Queue\Bootloader\QueueBootloader;
 use Spiral\RoadRunnerBridge\Bootloader as RoadRunnerBridge;
+use Spiral\Sapi\Bootloader\SapiBootloader;
 use Spiral\Scaffolder\Bootloader\ScaffolderBootloader;
 use Spiral\SendIt\Bootloader\MailerBootloader;
 use Spiral\Stempler\Bootloader\StemplerBootloader;
@@ -104,6 +105,8 @@ class Kernel extends \Spiral\Framework\Kernel
             MailerBootloader::class,
 
             NyholmBootloader::class,
+
+            SapiBootloader::class,
 
             // Console commands
             Framework\CommandBootloader::class,
